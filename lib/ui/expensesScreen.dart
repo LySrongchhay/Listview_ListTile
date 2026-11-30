@@ -1,6 +1,11 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:theory_w10/data/expenseData.dart';
 import 'package:theory_w10/model/Expense.dart';
+
+var format = DateFormat.yMd();
 
 class Expensesscreen extends StatefulWidget {
   const Expensesscreen({super.key});
@@ -10,8 +15,7 @@ class Expensesscreen extends StatefulWidget {
 }
 
 class _ExpensesscreenState extends State<Expensesscreen> {
-  final List<Expense> _allExpenses =
-      expenseData; // will solve this problem later
+  final List<Expense> _allExpenses = expenseData;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -19,11 +23,9 @@ class _ExpensesscreenState extends State<Expensesscreen> {
         backgroundColor: Colors.blue,
         title: Center(child: Text("Ronan-The-Best Expense App")),
       ),
+      backgroundColor: const Color.fromARGB(255, 213, 242, 255),
       body: Container(
         padding: EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: const Color.fromARGB(255, 213, 242, 255),
-        ),
         child: ListView.builder(
           itemCount: _allExpenses.length,
           itemBuilder: (context, i) => ExpenseCard(expense: _allExpenses[i]),
@@ -36,18 +38,39 @@ class _ExpensesscreenState extends State<Expensesscreen> {
 class ExpenseCard extends StatelessWidget {
   const ExpenseCard({super.key, required this.expense});
   final Expense expense;
-  
 
   @override
   Widget build(BuildContext context) {
+    Icon displayIcon() {
+      switch (expense.category) {
+        case Category.food:
+          return Icon(Icons.local_dining_rounded);
+        case Category.travel:
+          return Icon(Icons.airplanemode_on_outlined);
+        case Category.leisure:
+          return Icon(Icons.airline_seat_recline_extra_rounded);
+        case Category.work:
+          return Icon(Icons.work_outline_sharp);
+      }
+    }
+
     return Container(
+      padding: EdgeInsets.symmetric(vertical: 10),
+
       child: ListTile(
-        tileColor: const Color.fromARGB(255, 255, 45, 45),
-        
+        tileColor: Colors.white,
+
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        leading: displayIcon(),
         title: Text(expense.title),
-        subtitle: Text("${expense.date}"),
-        trailing: Text("${expense.amount}"),
-        
+        subtitle: Text(format.format(expense.date)),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text("${expense.amount}"),
+            Icon(Icons.attach_money_rounded),
+          ],
+        ),
       ),
     );
   }
