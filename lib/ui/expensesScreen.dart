@@ -1,9 +1,8 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:theory_w10/data/expenseData.dart';
 import 'package:theory_w10/model/Expense.dart';
+import 'package:theory_w10/ui/expenses_form.dart';
 
 var format = DateFormat.yMd();
 
@@ -16,12 +15,23 @@ class Expensesscreen extends StatefulWidget {
 
 class _ExpensesscreenState extends State<Expensesscreen> {
   final List<Expense> _allExpenses = expenseData;
+  void addExpense() {
+    showModalBottomSheet(
+      isScrollControlled: true,
+      context: context,
+      builder: (context) => ExpensesForm(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blue,
         title: Center(child: Text("Ronan-The-Best Expense App")),
+        actions: [
+          IconButton(onPressed: () => {addExpense()}, icon: Icon(Icons.add)),
+        ],
       ),
       backgroundColor: const Color.fromARGB(255, 213, 242, 255),
       body: Container(
